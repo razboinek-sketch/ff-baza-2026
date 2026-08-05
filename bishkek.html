@@ -1,0 +1,591 @@
+<title>База фулфилмента Бишкека — осень 2026</title>
+<style>
+:root{
+  --bg:#F4F6F7; --surface:#FFFFFF; --ink:#1C2733; --muted:#5C6B7A;
+  --line:#DDE3E8; --accent:#B4690E; --accent-ink:#8F5100;
+  --chip-l-bg:#E3ECF7; --chip-l-tx:#24518B;
+  --chip-m-bg:#E1F0E7; --chip-m-tx:#1F6B43;
+  --chip-s-bg:#F7EBD7; --chip-s-tx:#8A5A12;
+  --chip-c-bg:#ECE7F5; --chip-c-tx:#5B4A8A;
+  --ok:#1F6B43; --ok-bg:#E1F0E7; --warn:#8A5A12; --warn-bg:#F7EBD7;
+  --crit:#9B3535; --crit-bg:#F7E3E3;
+  --row-hover:#EEF2F5; --shadow:0 1px 3px rgba(28,39,51,.08);
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#12181F; --surface:#1A222C; --ink:#E6ECF2; --muted:#93A1B0;
+  --line:#2A3542; --accent:#E0A050; --accent-ink:#E8B36E;
+  --chip-l-bg:#22364E; --chip-l-tx:#9CC1EE;
+  --chip-m-bg:#1F3A2C; --chip-m-tx:#8FD3AC;
+  --chip-s-bg:#3E331F; --chip-s-tx:#E4B36A;
+  --chip-c-bg:#322B4A; --chip-c-tx:#BFAEE8;
+  --ok:#8FD3AC; --ok-bg:#1F3A2C; --warn:#E4B36A; --warn-bg:#3E331F;
+  --crit:#E89B9B; --crit-bg:#472525;
+  --row-hover:#202A36; --shadow:0 1px 3px rgba(0,0,0,.35);
+}}
+:root[data-theme="dark"]{
+  --bg:#12181F; --surface:#1A222C; --ink:#E6ECF2; --muted:#93A1B0;
+  --line:#2A3542; --accent:#E0A050; --accent-ink:#E8B36E;
+  --chip-l-bg:#22364E; --chip-l-tx:#9CC1EE;
+  --chip-m-bg:#1F3A2C; --chip-m-tx:#8FD3AC;
+  --chip-s-bg:#3E331F; --chip-s-tx:#E4B36A;
+  --chip-c-bg:#322B4A; --chip-c-tx:#BFAEE8;
+  --ok:#8FD3AC; --ok-bg:#1F3A2C; --warn:#E4B36A; --warn-bg:#3E331F;
+  --crit:#E89B9B; --crit-bg:#472525;
+  --row-hover:#202A36; --shadow:0 1px 3px rgba(0,0,0,.35);
+}
+:root[data-theme="light"]{
+  --bg:#F4F6F7; --surface:#FFFFFF; --ink:#1C2733; --muted:#5C6B7A;
+  --line:#DDE3E8; --accent:#B4690E; --accent-ink:#8F5100;
+  --chip-l-bg:#E3ECF7; --chip-l-tx:#24518B;
+  --chip-m-bg:#E1F0E7; --chip-m-tx:#1F6B43;
+  --chip-s-bg:#F7EBD7; --chip-s-tx:#8A5A12;
+  --chip-c-bg:#ECE7F5; --chip-c-tx:#5B4A8A;
+  --ok:#1F6B43; --ok-bg:#E1F0E7; --warn:#8A5A12; --warn-bg:#F7EBD7;
+  --crit:#9B3535; --crit-bg:#F7E3E3;
+  --row-hover:#EEF2F5; --shadow:0 1px 3px rgba(28,39,51,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:14px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;}
+a{color:var(--accent-ink);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 24px 64px}
+header.top h1{font-size:clamp(24px,3.4vw,30px);font-weight:650;margin:0 0 4px;text-wrap:balance;letter-spacing:-.01em}
+header.top .sub{color:var(--muted);margin:0 0 22px;max-width:80ch}
+.tabs{display:flex;gap:2px;margin:0 0 20px;border-bottom:1px solid var(--line)}
+.tabs a{padding:9px 16px;font-size:13.5px;font-weight:600;color:var(--muted);
+  border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs a:hover{text-decoration:none;color:var(--ink)}
+.tabs a.active{color:var(--ink);border-bottom-color:var(--accent)}
+.note-doc{max-width:76ch}
+.note-doc h2{font-size:19px;font-weight:650;margin:0 0 14px;letter-spacing:-.01em}
+.note-doc h3{font-size:13px;font-weight:650;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--accent-ink);margin:22px 0 8px}
+.note-doc p,.note-doc li{font-size:14px;line-height:1.6}
+.note-doc ul,.note-doc ol{margin:6px 0;padding-left:22px}
+.note-doc li{margin-bottom:4px}
+.note-doc .imp{background:var(--warn-bg);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:12px 14px;margin:10px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:22px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;box-shadow:var(--shadow)}
+.stat .num{font-size:26px;font-weight:650;font-variant-numeric:tabular-nums;line-height:1.15}
+.stat .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-top:2px}
+.stat .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.toolbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 12px;
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid var(--line);margin-bottom:2px}
+.toolbar input[type=search]{flex:1 1 230px;min-width:200px;padding:9px 12px;border:1px solid var(--line);
+  border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+.toolbar input[type=search]:focus,.toolbar select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.toolbar select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;
+  padding:7px 14px;font:inherit;font-size:13px;cursor:pointer}
+.chip:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{color:var(--muted);font-size:13px;margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.iobar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0 14px}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;
+  padding:8px 14px;font:inherit;font-size:13px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.btn.savedb{background:#1E7A44;border-color:#1E7A44;color:#fff;font-weight:700}
+.btn.savedb:hover{background:#186338;border-color:#186338}
+:root[data-theme="dark"] .btn.savedb{background:#2FA35F;border-color:#2FA35F;color:#0E1510}
+.save-note{font-size:12.5px;font-weight:700;color:#1E7A44;white-space:nowrap}
+@media (prefers-color-scheme: dark){.save-note{color:#5FCB8D}}
+:root[data-theme="dark"] .save-note{color:#5FCB8D}
+:root[data-theme="light"] .save-note{color:#1E7A44}
+:root[data-theme="dark"] .btn.primary,body .btn.primary{color:#fff}
+.btn:hover{border-color:var(--muted)}
+.iobar .note{color:var(--muted);font-size:12.5px}
+.tblbox{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;min-width:1180px}
+thead th{position:sticky;top:0;background:var(--surface);z-index:2;text-align:left;
+  font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);
+  padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr.main{cursor:pointer}
+tbody tr.main:hover{background:var(--row-hover)}
+tr.main .nm{font-weight:600}
+tr.main .nm .site{display:block;font-weight:400;font-size:12.5px;margin-top:1px;word-break:break-all}
+.cat{display:inline-block;border-radius:999px;padding:2.5px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.cat.l{background:var(--chip-l-bg);color:var(--chip-l-tx)}
+.cat.m{background:var(--chip-m-bg);color:var(--chip-m-tx)}
+.cat.s{background:var(--chip-s-bg);color:var(--chip-s-tx)}
+.cat.c{background:var(--chip-c-bg);color:var(--chip-c-tx)}
+.store{display:inline-block;margin-top:5px;font-size:11.5px;color:var(--accent-ink);
+  border:1px solid currentColor;border-radius:4px;padding:1px 6px;white-space:nowrap}
+.subcat{font-size:11.5px;color:var(--muted);margin-top:4px;max-width:170px;white-space:normal}
+td.cities,td.scale{max-width:210px;color:var(--muted)}
+td.scale{max-width:240px}
+td .clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+td.mp{max-width:160px;font-size:12.5px;color:var(--muted)}
+td.contact{white-space:nowrap;font-size:13px}
+td.contact .row{margin-bottom:3px}
+td.poll{white-space:nowrap}
+.stpill{display:inline-block;border-radius:999px;padding:2.5px 10px;font-size:12px;font-weight:600}
+.st-none{color:var(--muted)}
+.st-filled{background:var(--ok-bg);color:var(--ok)}
+.st-progress{background:var(--warn-bg);color:var(--warn)}
+.st-nocall{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.st-refused{background:var(--crit-bg);color:var(--crit)}
+.score{display:inline-block;margin-top:5px;border-radius:6px;padding:1.5px 8px;font-size:12.5px;
+  font-weight:650;font-variant-numeric:tabular-nums}
+.s-good{background:var(--ok-bg);color:var(--ok)}
+.s-mid{background:var(--warn-bg);color:var(--warn)}
+.s-bad{background:var(--crit-bg);color:var(--crit)}
+tr.detail{display:none}
+tr.detail.open{display:table-row}
+tr.detail td{background:var(--bg);padding:0}
+.dwrap{position:sticky;left:0;box-sizing:border-box;padding:16px 18px 18px;
+  max-width:min(calc(100vw - 50px), 1310px)}
+.dgrid{display:grid;grid-template-columns:minmax(300px,1fr) minmax(340px,460px);gap:22px;align-items:start}
+@media (max-width:900px){.dgrid{grid-template-columns:1fr}}
+.grp{margin-bottom:8px;max-width:80ch;font-size:13.5px}
+.grp b{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);display:block;margin-bottom:2px}
+.form{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:var(--shadow)}
+.form h3{margin:0 0 12px;font-size:14px;font-weight:650;letter-spacing:.01em}
+.form .checks{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-bottom:12px}
+.form label.ck{display:flex;gap:8px;align-items:flex-start;font-size:13px;cursor:pointer}
+.form label.ck input{margin-top:2px;accent-color:var(--accent);width:15px;height:15px;flex:none}
+.form .fields{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+@media (max-width:560px){.form .checks,.form .fields{grid-template-columns:1fr}}
+.form .f label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:3px}
+.form .f input,.form .f select,.form .f textarea{width:100%;padding:7px 10px;border:1px solid var(--line);
+  border-radius:7px;background:var(--bg);color:var(--ink);font:inherit;font-size:13px}
+.form .f input:focus,.form .f select:focus,.form .f textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.form .f.wide{grid-column:1/-1}
+.form textarea{resize:vertical;min-height:56px}
+.form .foot{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.form .saved{font-size:12px;color:var(--muted)}
+.caret{display:inline-block;transition:transform .15s;color:var(--muted);margin-right:6px}
+tr.main[aria-expanded="true"] .caret{transform:rotate(90deg)}
+.empty{padding:36px;text-align:center;color:var(--muted)}
+footer{margin-top:18px;color:var(--muted);font-size:12.5px;max-width:100ch}
+#toast{position:fixed;right:18px;bottom:18px;background:var(--ink);color:var(--bg);border-radius:8px;
+  padding:10px 16px;font-size:13px;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;
+  pointer-events:none;z-index:20}
+#toast.show{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.caret,#toast{transition:none}}
+</style>
+<div class="wrap">
+<header class="top">
+  <h1>База фулфилмента и складов Бишкека</h1>
+  <p class="sub">Фулфилмент-операторы, склады, 3PL, СВХ и карго-компании Бишкека (Кыргызстан). Исходные детальные категории показаны под цветной меткой. Раскройте строку компании — там анкета обзвона: отметьте пункты во время звонка, заполните поля и нажмите «Сохранить анкету». Рейтинг присваивается автоматически. Август 2026.</p>
+</header>
+<nav class="tabs">
+  <a href="#baza" id="tabBase" class="active">База и обзвон</a>
+  <a href="#pamyatka" id="tabNote">Памятка сотруднику</a>
+</nav>
+<div id="viewNote" hidden><div class="note-doc">
+  <h2>Памятка: работа с базой фулфилментов</h2>
+  <h3>Что это</h3>
+  <p>Таблица фулфилмент-операторов и складов, регион: <b>Бишкек (62 компании)</b>. Ваша задача — обзванивать компании и заполнять анкету по каждой.</p>
+  <h3>Где работать</h3>
+  <p>Всегда на компьютере и всегда в одном и том же браузере — анкеты сохраняются именно в нём. Не работайте в режиме «инкогнито»: после закрытия окна анкеты пропадут.</p>
+  <h3>Как работать со звонком</h3>
+  <ol>
+    <li>Найдите компанию через поиск или фильтры (категория, «Есть ответхранение»).</li>
+    <li>Кликните по строке — раскроется карточка с телефоном, услугами и тарифами, справа — «Анкета обзвона».</li>
+    <li>Во время разговора отмечайте галочками, что подтвердилось: работают по ЭДО; есть свой транспорт; страхуют товар; есть видеонаблюдение; готовы перейти на нашу WMS.</li>
+    <li>Заполните поля: сколько сотрудников, площадь склада (м²), какая WMS сейчас, объём обработки (ед./сутки), регионы покрытия ФБС, с какими ТК заключены договора, стоимость хранения и как считается ставка.</li>
+    <li>Выберите «Как часто возят ФБС» и статус звонка (не дозвонились / в работе / заполнено / отказ).</li>
+    <li>Впишите комментарий и нажмите <b>«Сохранить анкету»</b>. Рейтинг (★ 0–10) посчитается автоматически и появится в таблице.</li>
+  </ol>
+  <h3>Повторные прозвоны</h3>
+  <p>Фильтр «Все статусы обзвона» → «Не дозвонились» покажет, кому перезвонить. Кнопка «Сортировка: рейтинг» поднимает лучших наверх.</p>
+  <h3>Как сдавать результаты</h3>
+  <div class="imp">Анкеты хранятся только в вашем браузере. <b>В конце каждого рабочего дня</b>: нажмите зелёную кнопку <b>«Сохранить базу данных»</b> — скачается файл ankety_backup-bishkek.json — и отправьте его руководителю (Telegram/почта). «Экспорт анкет (CSV)» — выгрузка для просмотра в Excel.</div>
+  <h3>Чего не делать</h3>
+  <ul>
+    <li>Не чистить историю/данные браузера — сотрутся анкеты (сначала сделайте бэкап).</li>
+    <li>Если работаете с файлом .html — не перемещайте и не переименовывайте его; обновлённую версию кладите на то же место с тем же именем.</li>
+  </ul>
+</div></div>
+<div id="viewBase">
+<div class="stats" id="stats"></div>
+<div class="toolbar">
+  <input type="search" id="q" placeholder="Поиск: название, город, услуга, тариф…" aria-label="Поиск по базе">
+  <div class="chips" id="regChips" role="group" aria-label="Фильтр по региону"></div>
+  <div class="chips" id="catChips" role="group" aria-label="Фильтр по категории"></div>
+  <button class="chip" id="storeChip" aria-pressed="false">Есть ответхранение</button>
+  <select id="statusFilter" aria-label="Фильтр по статусу обзвона">
+    <option value="">Все статусы обзвона</option>
+    <option value="не звонили">Не звонили</option>
+    <option value="не дозвонились">Не дозвонились</option>
+    <option value="в работе">В работе</option>
+    <option value="заполнено">Заполнено</option>
+    <option value="отказ">Отказ</option>
+  </select>
+  <button class="chip" id="sortChip" aria-pressed="false">Сортировка: рейтинг</button>
+  <span class="count" id="count"></span>
+</div>
+<div class="iobar">
+  <button class="btn savedb" id="expJson">Сохранить базу данных</button>
+  <span class="save-note">← не забудь сохранить данные</span>
+  <button class="btn" id="expCsv">Экспорт анкет (CSV)</button>
+  <button class="btn" id="impBtn">Импорт анкет (JSON)</button>
+  <input type="file" id="impFile" accept=".json,application/json" hidden>
+  <span class="note" id="pollCount"></span>
+  <span class="note">Анкеты хранятся в этом браузере; для общей базы обменивайтесь JSON-файлами (импорт объединяет: побеждает более свежая анкета).</span>
+</div>
+<div class="tblbox">
+<table>
+  <thead><tr>
+    <th>Компания</th><th>Категория</th><th>Обзвон</th><th>Города</th><th>Масштаб</th><th>Маркетплейсы</th><th>Контакты</th>
+  </tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<div class="empty" id="empty" hidden>Ничего не найдено — уточните запрос или сбросьте фильтры.</div>
+</div>
+<footer>Данные собраны автоматически из открытых источников и могут устареть: перед отгрузкой партии подтверждайте условия у оператора. Анкеты обзвона выгружаются кнопкой «Экспорт анкет».</footer>
+</div>
+</div>
+<div id="toast" role="status"></div>
+<script>
+const DATA = [{"name": "СДЭК Фулфилмент (Кыргызстан)", "category": "крупный ФФ", "orig_cat": "крупный ФФ (сеть)", "region": "Бишкек", "cities": ["Бишкек: ул. Уметалиева, 101а", "ул. Махатма Ганди, 210 (дарксторы)"], "size_note": "Часть сети СДЭК (600+ складов РФ/СНГ); формат «даркстор»; отдельные страницы про фулфилмент для fashion-брендов (хранение и упаковка одежды); пн-пт 9/10:00-20:00, сб-вс 10:00-18:00; уверенность: высокая", "services": "приёмка поштучно с проверкой, хранение, сборка, упаковка (материалы включены), маркировка под маркетплейсы, возвраты, FBO/FBS, доставка по КР/РФ/СНГ", "tariffs": "приёмка от 7,5 сом/ед; хранение от 14 сом/сутки; сборка 1-й ед. от 50 сом, далее 128 сом; доставка от 14 сом; страховая комиссия 0,01%", "min_batch": "не указана (в отрасли упоминался порог 500 ед. — уточнить)", "marketplaces": "Wildberries, Ozon, Яндекс Маркет, Kaspi.kz, Uzum, AliExpress, Lamoda", "website": "https://kg.ffcdek.com/", "telegram": "Telegram @cdek_manager; WhatsApp +7 967 555 41 50", "phone": "+7 967 555-60-11", "email": "sales@ffcdek.ru", "source": "https://kg.ffcdek.com/; https://ff.cdek.ru/sklady/kyrgyzstan; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "Да", "id": "kg.ffcdek.com"}, {"name": "Точка Роста (FC Tochka Rosta)", "category": "средний ФФ", "orig_cat": "ФФ (специализация — одежда)", "region": "Бишкек", "cities": ["Бишкек (адрес склада не публикуется, 80% операций — выездное ОТК в цехах)", "головной филиал — Москва"], "size_note": "Компания с 2020, в Бишкеке с 2021; склад 20-80 м²; 400+ селлеров, 800 000+ обработанных единиц; партии до 1000 ед. за 48 ч, крупные 2-4 дня; работают исключительно с одеждой; уверенность: высокая", "services": "выездные проверки в швейных цехах, приёмка, сортировка, отбраковка, маркировка (ШК, ЧЗ-чипы), упаковка/перепаковка, доставка на склады WB/Ozon, байер-сервис, бизнес-туры в КР", "tariffs": "футболки/рубашки/свитера 29-30 сом/ед; платья/костюмы 33-44 сом; верхняя одежда/пальто 39-49 сом; комплекс с доставкой в РФ от 55 руб/шт", "min_batch": "от 300 ед. или от 10 000 сом", "marketplaces": "Wildberries, Ozon", "website": "https://fc-tochkarosta.com/kg", "telegram": "канал t.me/tochkarostafc; менеджер @Mg_TochkaRosta_KR; WhatsApp +996 504 300 592", "phone": "+996 504 300 592", "email": "", "source": "https://fc-tochkarosta.com/kg; https://fc-tochkarosta.com/tpost/dysv4jv781-kak-ya-otkril-fulfilment-v-bishkeke; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "fc-tochkarosta.com"}, {"name": "Quick Ninja", "category": "средний ФФ", "orig_cat": "ФФ + карго в РФ (специализация — одежда)", "region": "Бишкек", "cities": ["Бишкек: ул. Барпы Алыкулова, 50к", "ул. Токтогула, 187"], "size_note": "Команда действующих селлеров WB/Ozon; заявляют 16% средний объём выявляемого брака (профиль — швейка); доставка на МП 7-10 дней; кейсы: 200 блуз по 40 сом/ед, 150 карго-брюк по 68 сом/ед, 70 курток по 57 сом/ед; уверенность: высокая", "services": "забор с рынков Дордой/Мадина и швейных цехов, ОТК/проверка на брак (в т.ч. выездная), маркировка (ШК, Честный знак), упаковка, хранение, карго в РФ, отгрузка на склады WB/Ozon", "tariffs": "забор 1500 сом/точка; проверка от 15 сом/шт (выборочная 30); маркировка от 5 сом/2 шт; упаковка 6-12 сом/шт; доставка в РФ от 50 сом/кг; до Коледино от 290 руб/короб", "min_batch": "", "marketplaces": "Wildberries, Ozon", "website": "https://quick-ninja.ru/", "telegram": "TG @quick_manager; Instagram @fulfillment.ninja; WhatsApp +7 969 777 41 02", "phone": "+996 501 774 911; +7 969 777 41 02", "email": "korotcky.stanislav@yandex.ru", "source": "https://quick-ninja.ru/; https://quick-ninja.ru/otk/; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "quick-ninja.ru"}, {"name": "ИнторгАзия (ОсОО «ИнторгАзия»)", "category": "средний ФФ", "orig_cat": "ФФ + сертификация/Честный знак + байер", "region": "Бишкек", "cities": ["Бишкек, Дордой, рынок «Ак-Суу», 4/3, контейнер 5/2 (Свердловский район)"], "size_note": "500+ клиентов из 8+ стран; 35 000+ ед. введено в «Честный знак»; цикл приёмка-отправка 48 ч; своя полиграфия (бирки/этикетки Nadejda print); 2ГИС 3.7; уверенность: высокая", "services": "приёмка, проверка/чистка, маркировка, упаковка, ввод в Честный знак, сертификация/декларации, байер на Дордое и Мадине, печать этикеток, передача в карго/вывоз в РФ", "tariffs": "", "min_batch": "", "marketplaces": "Wildberries, Ozon", "website": "https://intorgasia.ru/", "telegram": "Instagram/TikTok/YouTube @intorgasia; WhatsApp +996 502 482 935; TG +996 705 130 676", "phone": "+996 502 482 935 (ФФ); +996 500 920 908 (ЧЗ); +996 551 867 058 (байер)", "email": "intorgasia@gmail.com", "source": "https://intorgasia.ru/; https://2gis.kg/bishkek/firm/70000001055710112; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "intorgasia.ru"}, {"name": "LUX Fulfilment", "category": "средний ФФ", "orig_cat": "ФФ", "region": "Бишкек", "cities": ["Бишкек, Дордой, рынок «Алкан», проход Север, контейнер 55 (ранее на картах: ул. Алтын-Казык, 79)"], "size_note": "4+ года работы, 150+ клиентов, 50 000+ товаров/мес, 24/7, заявляют 99,8% точность сборки; уверенность: высокая", "services": "приёмка и сортировка, проверка, хранение, маркировка (ШК, Честный знак), упаковка в матовые зип-пакеты, кастомизация упаковки (смена бирок/этикеток), комплектация, доставка на склады МП", "tariffs": "по запросу", "min_batch": "", "marketplaces": "Wildberries, Ozon, Яндекс Маркет", "website": "https://lux-fulfilment.kg/", "telegram": "TG @LuxFulfillment; Instagram @fulfillment.lux; WhatsApp +996 704 088 189", "phone": "+996 704 088 189", "email": "info@lux-fulfilment.kg", "source": "https://lux-fulfilment.kg/; https://yandex.com/maps/org/lux_fulfillment/119098816067/; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "lux-fulfilment.kg"}, {"name": "Drop Fulfilment", "category": "средний ФФ", "orig_cat": "ФФ", "region": "Бишкек", "cities": ["Бишкек: ул. Элебесова, 138/1 (2ГИС)", "на сайте — ул. Михаила Фрунзе, 117"], "size_note": "Работают с 2023; 2 млн+ обработанных товаров; ячеистое хранение; пн-сб 7:00-18:00, по записи; 2ГИС 4.8 (17 оценок); уверенность: высокая", "services": "приёмка, проверка на брак, хранение, маркировка (ШК/QR, стикеры, паллетные листы), упаковка, бесплатный забор по Бишкеку, отгрузка на склады WB/Ozon", "tariffs": "", "min_batch": "", "marketplaces": "Wildberries, Ozon", "website": "https://dropfulfilment.com/", "telegram": "Instagram @drop_fulfilment; WhatsApp/TG +996 552 307 407", "phone": "+996 552 307 407", "email": "drop.groupff@gmail.com", "source": "https://2gis.kg/bishkek/firm/70000001083014797; https://dropfulfilment.com/; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "dropfulfilment.com"}, {"name": "Fulfillment KG (fulfillment.kg)", "category": "средний ФФ", "orig_cat": "ФФ", "region": "Бишкек", "cities": ["Бишкек, Дордой, рынок Кербен (Кербен-Север), проход «Мир-Трико», контейнеры 40-41"], "size_note": "50 000+ выполненных заказов, 3000+ клиентов (по сайту); пн-пт 9:00-22:00, сб-вс 9:00-18:00; одежда прямо в списке категорий; уверенность: высокая", "services": "приёмка, хранение, упаковка, маркировка, FBO/FBS с интеграциями, доставка до складов МП в РФ", "tariffs": "подготовка груза от 32 руб/ед; доставка до складов МП от 500 руб; хранение от 0,1 руб/ед", "min_batch": "", "marketplaces": "Wildberries, Ozon, Яндекс Маркет, Мегамаркет, Lamoda, AliExpress", "website": "https://fulfillment.kg/", "telegram": "TG @fulfillment_kg; VK vk.ru/fulfillment_kg; WhatsApp/Instagram на сайте", "phone": "+996 709 996 900", "email": "support@fulfillment.kg", "source": "https://fulfillment.kg/; https://yandex.com/maps/org/fulfimlent_kg/120136036712/; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "fulfillment.kg"}, {"name": "Check&Go", "category": "средний ФФ", "orig_cat": "ФФ (специализация — одежда)", "region": "Бишкек", "cities": ["Бишкек (адрес не публикуется)"], "size_note": "«Фулфилмент одежды из Кыргызстана»; контроль запуска и качества прямо в швейных цехах/фабриках КР; сайт checkandgo.kg на дату проверки не открывался (DNS), данные из поискового индекса и каталога KGMART; уверенность: ниже средней", "services": "выездная ОТК, отбраковка, приёмка по количеству/качеству, упаковка по стандартам МП, маркировка Честный знак, автоматическая печать этикеток и документов, брендирование, передача в ТК, FBO/FBS", "tariffs": "", "min_batch": "", "marketplaces": "Wildberries, Ozon, Яндекс Маркет, Мегамаркет", "website": "http://checkandgo.kg/", "telegram": "", "phone": "", "email": "", "source": "http://checkandgo.kg/; https://kgmart.ru/article/fulfilment-new; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "checkandgo.kg"}, {"name": "SAXAR GROUP (Fulfillment Moscow, филиал Бишкек)", "category": "средний ФФ", "orig_cat": "ФФ (специализация — одежда)", "region": "Бишкек", "cities": ["Бишкек (точный адрес не публикуется)", "основной хаб — Москва"], "size_note": "Заявлен склад 2500 м² в Бишкеке (пятый склад сети); адрес не раскрыт; уверенность: средняя", "services": "проверка на брак перед отправкой в Москву, отпаривание и упаковка одежды, ответхранение, отправка в РФ, отгрузка на WB/Ozon", "tariffs": "по запросу", "min_batch": "500 единиц", "marketplaces": "Wildberries, Ozon", "website": "https://fulfillmentmoscow.ru/", "telegram": "TG @ivansaxargroup; WhatsApp +7 958 612 70 06", "phone": "+7 958 612-70-06", "email": "info@fulfillmentmoscow.ru", "source": "https://fulfillmentmoscow.ru/; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "Да", "id": "fulfillmentmoscow.ru"}, {"name": "Fulfilment-e.com (филиал Бишкек)", "category": "средний ФФ", "orig_cat": "ФФ (партнёр Wildberries)", "region": "Бишкек", "cities": ["Бишкек, ул. Абаканская, 121 (на площадке СЦ Wildberries)"], "size_note": "Склад в Бишкеке 1800 м²; сеть — 5 складов, 8500+ м² (РФ/КЗ/КР), 100 000+ ед/день по сети; позиционируется как официальный партнёр WB в РФ, КЗ и КР; уверенность: средняя-высокая", "services": "FBO/FBS для Wildberries, переупаковка, хранение, сборка заказов", "tariffs": "", "min_batch": "", "marketplaces": "Wildberries, Ozon", "website": "https://fulfilment-e.com/", "telegram": "", "phone": "", "email": "", "source": "https://fulfilment-e.com/; https://fulfilment-e.com/fbo-for-wildberries-i-ozon/; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "fulfilment-e.com"}, {"name": "Шевелев+ (Shevelev Plus)", "category": "средний ФФ", "orig_cat": "ФФ (FBO/FBS)", "region": "Бишкек", "cities": ["Бишкек, ул. Шоокум, 84/1"], "size_note": "Сеть Китай/Турция/Кыргызстан-РФ; 800 действующих партнёров; до 10 000 позиций/день; свой автопарк и байеры; упаковка за 24 ч; уверенность: средняя-высокая", "services": "забор день в день, приёмка, хранение, упаковка, маркировка, подготовка к отгрузке, FBO/FBS, доставка до складов МП", "tariffs": "обработка 1 заказа FBS от 7 руб; FBO полный цикл с доставкой от 35 руб", "min_batch": "", "marketplaces": "Wildberries, Ozon, Яндекс Маркет", "website": "https://shevelevplus.ru/bishkek", "telegram": "TG @Shevelev_plus; канал t.me/shevelev_plus_fff; WhatsApp", "phone": "+996 505 293 468", "email": "zakaz@shevelevplus.ru", "source": "https://shevelevplus.ru/bishkek; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "shevelevplus.ru"}, {"name": "MegaPack24 (при оптовике MegaOpt24)", "category": "средний ФФ", "orig_cat": "ФФ при оптовике одежды", "region": "Бишкек", "cities": ["Бишкек, рынок Дордой, ул. Кожевенная, 74/17"], "size_note": "570 м², ~20 постоянных сотрудников; «фулфилмент под одной крышей» рядом с поставщиками и карго; профиль — одежда из Киргизии оптом для МП; 2ГИС 3.2 (13 отзывов); уверенность: средняя", "services": "маркировка, проверка на брак, перемаркировка, упаковка, отправка на МП", "tariffs": "", "min_batch": "", "marketplaces": "Wildberries, Ozon", "website": "https://megaopt24.ru/", "telegram": "TG t.me/megaopt24_official (@Altweb11, @julia_zigura11); Instagram @megapack_bishkek", "phone": "", "email": "", "source": "https://t.me/s/megaopt24_official; https://2gis.kg/bishkek/firm/70000001069238009; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "megaopt24.ru"}, {"name": "Твой фулфилмент", "category": "средний ФФ", "orig_cat": "ФФ", "region": "Бишкек", "cities": ["Бишкек, ул. Чебоксарская, 39 (Свердловский район)"], "size_note": "2ГИС 4.1 (65 оценок, 43 отзыва) — один из самых отзывных ФФ Бишкека; ежедневно 10:00-20:00; уверенность: высокая (карточка активна)", "services": "приёмка, проверка, упаковка, маркировка, доставка на все склады РФ", "tariffs": "", "min_batch": "", "marketplaces": "Wildberries, Ozon (склады РФ)", "website": "", "telegram": "Instagram @tvoifulfilmentbishkek; WhatsApp +996 707 484 848, +996 554 448 884", "phone": "+996 755 461 277", "email": "", "source": "https://2gis.kg/bishkek/firm/70000001083422067; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "n-твой-фулфилмент"}, {"name": "Allpack", "category": "временное хранение", "orig_cat": "ФФ + 3PL (официальный ввоз в РФ)", "region": "Бишкек", "cities": ["Бишкек, ул. Сагынбая Манасчы, 5 (Свердловский район)", "приём грузов также в Москве"], "size_note": "2ГИС 4.8 (43 оценки); официальный ввоз КР/Китай-РФ «с документами и Честным знаком»; уверенность: средняя-высокая", "services": "полный цикл 3PL, фулфилмент, официальный ввоз в РФ с документами и ЧЗ, доставка до складов МП", "tariffs": "", "min_batch": "", "marketplaces": "Wildberries, Ozon", "website": "https://www.all-sellers.com/", "telegram": "Instagram @allpack_fulfillment; WhatsApp/TG +996 709 918 545, +996 220 217 720", "phone": "+996 709 918 545; +996 220 217 720", "email": "alloy.wholesale@gmail.com", "source": "https://2gis.kg/bishkek/firm/70000001067407418; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "all-sellers.com"}, {"name": "Starbox", "category": "средний ФФ", "orig_cat": "ФФ", "region": "Бишкек", "cities": ["Бишкек, Дордой, рынок «Ак-Суу», 2/8, контейнер 9 (Свердловский район)"], "size_note": "Пропускная способность 2500 ед/сутки; 2ГИС 4.9 (25 оценок); локация — вещевой рынок; уверенность: средняя-высокая", "services": "приёмка, проверка, маркировка, упаковка, отгрузка (полный цикл ФФ)", "tariffs": "от 17 сом/ед (минимум)", "min_batch": "", "marketplaces": "Wildberries, Ozon (уточнить)", "website": "https://70000001089719626.2gis.biz/", "telegram": "Instagram @fulfillment_starbox; WhatsApp +996 771 501 501; TG @khavazaki", "phone": "+996 771 001 673", "email": "starboxfulfillment@gmail.com", "source": "https://2gis.kg/bishkek/firm/70000001089719627; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "70000001089719626.2gis.biz"}, {"name": "Интеграл (IntegralFF)", "category": "средний ФФ", "orig_cat": "ФФ + байер (Бишкек + Москва)", "region": "Бишкек", "cities": ["Бишкек, ТК Silk Way, ул. Алма-Атинская, 1/9а, 1 этаж, ячейка 224", "собственный склад в Москве"], "size_note": "73+ клиента; сеть 200+ байеров на Дордое; уверенность: средняя-высокая", "services": "приёмка, проверка, упаковка, маркировка (в т.ч. Честный знак), хранение, логистика в РФ, отгрузка на склады WB, ведение кабинета WB", "tariffs": "работа с товаром от 7 руб/ед; логистика от 2000 руб; ведение кабинета от 1500 руб", "min_batch": "", "marketplaces": "Wildberries, Ozon", "website": "https://integralff.ru/", "telegram": "TG @integralFF; VK @integralFF; WhatsApp +996 999 948 264", "phone": "+7 923 194-82-64; +996 999 948 264", "email": "", "source": "https://integralff.ru/; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "integralff.ru"}, {"name": "ЧапСан (ChapSan Fulfilment, филиал Бишкек)", "category": "средний ФФ", "orig_cat": "ФФ (Москва + Бишкек)", "region": "Бишкек", "cities": ["Бишкек (адрес филиала не публикуется)", "основной склад — Москва (Внуково)"], "size_note": "Отпаривание/чистка одежды в перечне услуг; отдельный TG-канал по Бишкеку; уверенность: средняя", "services": "забор с логистических центров, проверка качества, отпаривание/чистка, упаковка, маркировка вкл. Честный знак, оформление поставок, доставка FBO/FBS", "tariffs": "", "min_batch": "", "marketplaces": "Wildberries, Ozon", "website": "", "telegram": "t.me/chapsanff (Москва); t.me/chapsanbish (Бишкек); WhatsApp +7 980 429 07 07, +7 977 477 76 90", "phone": "+7 980 429 07 07", "email": "chapsanfulfilment@gmail.com", "source": "https://chapsanff.orgs.biz/; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "n-чапсан-chapsan-fulfilment-филиал-бишкек"}, {"name": "Fulfilment Win-Win (филиал Бишкек)", "category": "средний ФФ", "orig_cat": "ФФ (сеть, головной склад — Москва)", "region": "Бишкек", "cities": ["Бишкек, ул. Баетова, 63 (2ГИС)"], "size_note": "Сеть WIN-WIN (fulfilmentwinwin.ru): закуп товара в Кыргызстане, головной склад в Москве; листингуется на KGMART; уверенность: средняя-низкая для бишкекского филиала", "services": "забор, упаковка, отгрузка, маркировка, сертификация, хранение, фотосъёмка (по данным сети)", "tariffs": "упаковка от 15 руб/ед; отгрузка от 200 руб (тарифы сети)", "min_batch": "", "marketplaces": "Wildberries, Ozon, Яндекс Маркет, СберМаркет", "website": "https://fulfilmentwinwin.ru/", "telegram": "TG/WhatsApp сети +7 969 066 66 73", "phone": "", "email": "fulfilmentwinwin@gmail.com", "source": "https://2gis.kg/bishkek/firm/70000001066949174; https://fulfilmentwinwin.ru/; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "fulfilmentwinwin.ru"}, {"name": "ОТК №1", "category": "средний ФФ", "orig_cat": "ФФ + ОТК (проверка качества)", "region": "Бишкек", "cities": ["Бишкек, ул. Элебесова, 280е (ранее Кожевенная, 74/1 — зона Дордоя)"], "size_note": "Режим 9:00-21:00; название указывает на отбраковку швейки; уверенность: средняя", "services": "ОТК/проверка на брак, фулфилмент-услуги", "tariffs": "", "min_batch": "", "marketplaces": "", "website": "", "telegram": "Instagram @fulfilment_otk1; WhatsApp", "phone": "+996 501 550 066", "email": "", "source": "https://2gis.kg/bishkek/firm/70000001081527135; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "n-отк-1"}, {"name": "Фулфилмент «Честный Знак» (Дордой)", "category": "средний ФФ", "orig_cat": "ФФ", "region": "Бишкек", "cities": ["Бишкек, рынок Дордой, ул. Эмгекчил, 4-11"], "size_note": "Найден через HR-портал employment.kg (адрес + телефон); название указывает на маркировку ЧЗ (одежда — основная категория); уверенность: средняя", "services": "фулфилмент для маркетплейсов, маркировка Честный знак", "tariffs": "", "min_batch": "", "marketplaces": "", "website": "", "telegram": "", "phone": "+996 555 225 252", "email": "", "source": "https://employment.kg/companies/123; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "n-фулфилмент-честный-знак-дордой"}, {"name": "Фулфилмент Селлер Кей Дж (ОсОО)", "category": "средний ФФ", "orig_cat": "ФФ", "region": "Бишкек", "cities": ["с. Нижняя Ала-Арча (Бишкек), ул. Курманалиева, 1/1"], "size_note": "Ежедневно 10:00-20:00; 2ГИС 5.0 (10 оценок); уверенность: средняя", "services": "фулфилмент-услуги (перечень уточнить)", "tariffs": "", "min_batch": "", "marketplaces": "", "website": "", "telegram": "Instagram @fulfillment_seller.kg; WhatsApp +996 707 232 925", "phone": "+996 707 232 925", "email": "", "source": "https://2gis.kg/bishkek/firm/70000001102689782; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "n-фулфилмент-селлер-кей-дж-осоо"}, {"name": "Amanat road", "category": "средний ФФ", "orig_cat": "ФФ + экспресс-доставка", "region": "Бишкек", "cities": ["Бишкек, ул. Токтогула, 226, 1 этаж (Ленинский район)"], "size_note": "Ежедневно 9:00-19:00; 2ГИС 2.6 (15 оценок) — низкий рейтинг, проверять тщательно; уверенность: средняя", "services": "фулфилмент-услуги, экспресс-доставка", "tariffs": "", "min_batch": "", "marketplaces": "", "website": "https://amanatroad.kg/", "telegram": "Instagram @amanat.express.kg; WhatsApp", "phone": "", "email": "", "source": "https://2gis.kg/bishkek/firm/70000001084464795; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "amanatroad.kg"}, {"name": "Leader fulfillment", "category": "средний ФФ", "orig_cat": "ФФ", "region": "Бишкек", "cities": ["Бишкек, Дордой, рынок Кербен, 2-й проход, 1"], "size_note": "Ежедневно 10:00-17:00; локация — вещевой рынок Кербен (Дордой); уверенность: ниже средней (только 2ГИС-карточка)", "services": "фулфилмент-услуги (перечень уточнить)", "tariffs": "", "min_batch": "", "marketplaces": "", "website": "", "telegram": "", "phone": "", "email": "", "source": "https://2gis.kg/bishkek/firm/70000001069212320; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "n-leader-fulfillment"}, {"name": "FoxBox", "category": "средний ФФ", "orig_cat": "ФФ / упаковка для WB", "region": "Бишкек", "cities": ["Бишкек (адрес не установлен)"], "size_note": "Обработка за 48 ч; работают с селлерами из РФ удалённо (сами коммуницируют со швейными цехами); Instagram ~1600 подписчиков; сайт foxbox.kg на дату проверки не резолвился; уверенность: средняя", "services": "контроль качества/отбраковка, упаковка по стандартам МП, подготовка товара, коммуникация с цехами", "tariffs": "", "min_batch": "", "marketplaces": "Wildberries, Ozon", "website": "https://www.foxbox.kg/", "telegram": "Instagram @foxboxkg", "phone": "", "email": "", "source": "https://www.instagram.com/foxboxkg/; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "foxbox.kg"}, {"name": "WB_FULFILMENT_BISHKEK", "category": "средний ФФ", "orig_cat": "ФФ", "region": "Бишкек", "cities": ["Бишкек"], "size_note": "«Готовы принять любой объём товара»; сайт на Tilda с самоподписанным сертификатом; уверенность: средняя", "services": "приёмка, проверка качества, переупаковка, хранение (3 мес бесплатно), подготовка для WB", "tariffs": "", "min_batch": "", "marketplaces": "Wildberries", "website": "http://wb.fulfilment.bishkek.tilda.ws/", "telegram": "Instagram @fulfilment_bishkek_kg (~4700 подписчиков); WhatsApp +996 706 777 785, +7 985 980 19 83", "phone": "+996 706 777 785", "email": "", "source": "http://wb.fulfilment.bishkek.tilda.ws/; https://www.instagram.com/fulfilment_bishkek_kg/; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "Да", "id": "wb.fulfilment.bishkek.tilda.ws"}, {"name": "Швейка | Пошив одежды для WB (@kgtrip_textile)", "category": "средний ФФ", "orig_cat": "швейное производство + ФФ", "region": "Бишкек", "cities": ["Бишкек (принимают селлеров на производстве)"], "size_note": "TG-канал 700+ подписчиков, ведёт Юлия Зигура (пересекается с MegaOpt24); контент: швейный бизнес КР, документация, «белый ввоз»; уверенность: средняя", "services": "пошив под МП, фулфилмент, консультации по документам", "tariffs": "", "min_batch": "от 300 единиц (пошив)", "marketplaces": "Wildberries, Ozon, Яндекс Маркет, Lamoda, Kaspi, Uzum", "website": "", "telegram": "t.me/kgtrip_textile", "phone": "", "email": "", "source": "https://t.me/s/kgtrip_textile; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "n-швейка-пошив-одежды-для-wb-kgtrip-textile"}, {"name": "Bishkek Vogue", "category": "средний ФФ", "orig_cat": "байер + ФФ + пошив", "region": "Бишкек", "cities": ["Бишкек, Дордой, Рынок Дордой, 24/1", "юр. адрес: Чуйская обл., с. Чуй, ул. Ново-Покровская, 33а"], "size_note": "Опт одежды с Дордоя, пошив под заказ, бизнес-туры; для бутиков, интернет-магазинов и селлеров WB/Ozon; уверенность: средняя", "services": "выкуп/закуп у производителей, пошив, фулфилмент, отправка", "tariffs": "", "min_batch": "", "marketplaces": "Wildberries, Ozon", "website": "https://bishkekvogue.ru/", "telegram": "Instagram @bishkek.vogue, @bishkek.vogue.kg; taplink.cc/bishkek.vogue; WhatsApp", "phone": "+996 501 717 676", "email": "bishkekvogue@gmail.com", "source": "https://2gis.kg/bishkek/firm/70000001037155138; https://www.instagram.com/bishkek.vogue.kg/; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "bishkekvogue.ru"}, {"name": "FBO.KG", "category": "средний ФФ", "orig_cat": "ФФ", "region": "Бишкек", "cities": ["Бишкек"], "size_note": "Сайт fbo.kg закрыт ботозащитой; описание услуг («матовые зип-пакеты») совпадает с LUX Fulfilment — возможен дубликат, проверить; уверенность: низкая", "services": "приёмка, проверка и маркировка, упаковка в матовые зип-пакеты, брендирование упаковки, хранение", "tariffs": "", "min_batch": "", "marketplaces": "Wildberries, Ozon", "website": "https://fbo.kg/", "telegram": "", "phone": "", "email": "", "source": "https://optlist.ru/company/fulfilment-bishkek; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "fbo.kg"}, {"name": "FullFavorite", "category": "средний ФФ", "orig_cat": "ФФ", "region": "Бишкек", "cities": ["Бишкек"], "size_note": "Упоминания в поисковых сниппетах каталогов («проверка одежды, гибкие тарифы»); прямая карточка не найдена; уверенность: низкая", "services": "проверка одежды, упаковка, маркировка, полный цикл", "tariffs": "", "min_batch": "", "marketplaces": "", "website": "", "telegram": "", "phone": "", "email": "", "source": "поисковые сниппеты каталогов (прямого следа нет); fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "n-fullfavorite"}, {"name": "Fulfilment Prime (@fulfilment_prime)", "category": "средний ФФ", "orig_cat": "ФФ (только Instagram-след)", "region": "Бишкек", "cities": ["Бишкек"], "size_note": "Профиль «Фулфилмент Бишкек - Склад»; контакты в Instagram; уверенность: низкая", "services": "складской фулфилмент", "tariffs": "", "min_batch": "", "marketplaces": "", "website": "", "telegram": "Instagram @fulfilment_prime", "phone": "", "email": "", "source": "https://www.instagram.com/fulfilment_prime/; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "n-fulfilment-prime-fulfilment-prime"}, {"name": "Fulfilment Marketplace (@fulfilment_marketplace)", "category": "средний ФФ", "orig_cat": "ФФ (только Instagram-след)", "region": "Бишкек", "cities": ["Бишкек"], "size_note": "Профиль «Фулфилмент в Киргизии, Бишкек. Проверка на брак…»; уверенность: низкая", "services": "проверка на брак, подготовка для маркетплейсов", "tariffs": "", "min_batch": "", "marketplaces": "Wildberries (по профилю)", "website": "", "telegram": "Instagram @fulfilment_marketplace", "phone": "", "email": "", "source": "https://www.instagram.com/fulfilment_marketplace/; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "n-fulfilment-marketplace-fulfilment-marketplace"}, {"name": "Фулфилмент Дордой (@fulfilment_bishkek1)", "category": "средний ФФ", "orig_cat": "ФФ (только Instagram-след)", "region": "Бишкек", "cities": ["Бишкек, Дордой"], "size_note": "Профиль «БИШКЕК / ДОРДОЙ / WILDBERRIES»; уверенность: низкая", "services": "фулфилмент для WB", "tariffs": "", "min_batch": "", "marketplaces": "Wildberries", "website": "", "telegram": "Instagram @fulfilment_bishkek1", "phone": "", "email": "", "source": "https://www.instagram.com/fulfilment_bishkek1/; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "n-фулфилмент-дордой-fulfilment-bishkek1"}, {"name": "Фулфилмент Бишкек 312 (@fulfillment_bishkek312)", "category": "средний ФФ", "orig_cat": "ФФ (только Instagram-след)", "region": "Бишкек", "cities": ["Бишкек"], "size_note": "Профиль «Фулфилмент Бишкек» (гео Bishkek); уверенность: низкая", "services": "фулфилмент", "tariffs": "", "min_batch": "", "marketplaces": "", "website": "", "telegram": "Instagram @fulfillment_bishkek312", "phone": "", "email": "", "source": "https://www.instagram.com/fulfillment_bishkek312/; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "n-фулфилмент-бишкек-312-fulfillment-bishkek312"}, {"name": "Kivano (Кивано.Фулфилмент)", "category": "средний ФФ", "orig_cat": "местный маркетплейс с ФФ", "region": "Бишкек", "cities": ["Бишкек (адрес склада не подтверждён, сайт отдал 403)"], "size_note": "Для продавцов/дистрибьюторов/производителей: бесплатно реклама, забор со склада поставщика, доставка клиенту, размещение, хранение; уверенность: низкая", "services": "приёмка, хранение, доставка, продажи на площадке kivano.kg", "tariffs": "", "min_batch": "", "marketplaces": "kivano.kg (собственная площадка)", "website": "https://www.kivano.kg/suppliers", "telegram": "", "phone": "", "email": "", "source": "https://www.kivano.kg/suppliers; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "Да", "id": "kivano.kg"}, {"name": "Smart Logistic (Smart Logistics KG)", "category": "временное хранение", "orig_cat": "3PL / ответхранение, склад класса А", "region": "Бишкек", "cities": ["Бишкек, ул. Кулиева, 3/1 (также комплекс в Алматы)"], "size_note": "Крупнейший 3PL-склад КР: класс А, 22 000 м² (застройка 31 000 м²), 23 000 паллетомест, 5-6-ярусные стеллажи, 51 док с доклевеллерами, высота хранения 14 м, перрон 205 м; своя WMS, видеонаблюдение 24/7; работает примерно с 2018, 30+ клиентов; вакансия класса А в Бишкеке около 0%; уверенность: высокая", "services": "приёмка, размещение, ответственное хранение, комплектация, упаковка, кросс-докинг, стикеровка/маркировка, отгрузка, инвентаризация, ЭДО, фулфилмент; зоны: сухая +15…+25C, +2…+8C, -18C", "tariffs": "не публикуются", "min_batch": "", "marketplaces": "прямо не заявлено", "website": "https://smartlogistics.kg/", "telegram": "Instagram, Facebook (smartlogistic.kg), LinkedIn; WhatsApp", "phone": "+996 501 000 302", "email": "info@smartlogistics.kg", "source": "https://smartlogistics.kg/; https://ibc-global.asia/product/217/; https://2gis.kg/bishkek/firm/70000001041355803; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "Да", "id": "smartlogistics.kg"}, {"name": "Rustel (Рустэль), логистический центр", "category": "временное хранение", "orig_cat": "3PL / ответхранение", "region": "Бишкек", "cities": ["Бишкек, ул. Тимура Фрунзе, 2", "филиалы в Оше и Джалал-Абаде"], "size_note": "14 500 м² всего: класс А 3200 м², класс С 11 300 м²; сухие склады + 3 мультитемпературные камеры по 3000 м³ (от +30 до -30C); потолки 13 м, пол 8 т/м²; WMS, FEFO/FIFO/LIFO; исторический профиль — продукты/бытовая химия, одежду уточнять; уверенность: высокая", "services": "ПРР, приёмка, ответственное хранение, комплектация заказов, обработка интернет-заказов, переупаковка, маркировка, инвентаризация, транспортная логистика, таможенное оформление", "tariffs": "по запросу", "min_batch": "", "marketplaces": "", "website": "https://rustel.kg/", "telegram": "", "phone": "+996 312 418 877; +996 312 418 866; горячая линия +996 555 700 225", "email": "department@rustel.kg", "source": "https://rustel.kg/en/logistic-cener-rustel/; https://rustel.kg/skladskie-resursyi/; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "Да", "id": "rustel.kg"}, {"name": "ТрансЛогистик (ОсОО «ТЛБ»)", "category": "временное хранение", "orig_cat": "3PL / ответхранение + перевозки", "region": "Бишкек", "cities": ["Бишкек, ул. Калыка Акиева, 1А/6 (пересечение с ул. Льва Толстого)"], "size_note": "Работает с 2012; напольное, стеллажное и мелкоячеистое хранение; площадь не публикуется; уверенность: высокая", "services": "ПРР, приёмка и опись товара, маркировка, переупаковка, паллетирование, страхование груза, доставка РФ-Казахстан-Кыргызстан", "tariffs": "не публикуются", "min_batch": "", "marketplaces": "", "website": "https://tr-logistik.kg/", "telegram": "WhatsApp +996 995 30 30 30", "phone": "+996 552 07-99-22", "email": "", "source": "https://tr-logistik.kg/services/warehousing/; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "Да", "id": "tr-logistik.kg"}, {"name": "Globalink Logistics (офис Бишкек)", "category": "временное хранение", "orig_cat": "международный 3PL / экспедитор", "region": "Бишкек", "cities": ["Бишкек, ул. Киевская, 195, БЦ «Чинар», 3 этаж"], "size_note": "Сеть по Центральной Азии/СНГ; параметры склада в Бишкеке не раскрыты; уверенность: средняя", "services": "мультимодальные перевозки, проектная логистика, таможенный брокер, складирование и дистрибуция", "tariffs": "", "min_batch": "", "marketplaces": "", "website": "https://globalinklogistics.com/kyrgyzstan/", "telegram": "", "phone": "+996 312 902-287", "email": "bishkek@globalinklogistics.com", "source": "https://globalinklogistics.com/kyrgyzstan/; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "globalinklogistics.com"}, {"name": "Universal Group (Universal K Group)", "category": "временное хранение", "orig_cat": "3PL / интегратор логистики", "region": "Бишкек", "cities": ["Бишкек, ул. Исанова, 5"], "size_note": "Складские параметры не раскрыты; уверенность: средняя", "services": "управление складами и запасами, сборка заказов интернет-магазинов, международная доставка, таможня, сертификация, оптимизация складских операций", "tariffs": "", "min_batch": "", "marketplaces": "сборка заказов для онлайн-торговли", "website": "https://universalkgroup.com/en/kyrgyzstan", "telegram": "", "phone": "", "email": "contactkg@universalkgroup.com", "source": "https://universalkgroup.com/en/kyrgyzstan; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "universalkgroup.com"}, {"name": "Pony Express (Кыргызстан)", "category": "временное хранение", "orig_cat": "3PL / контрактная логистика + курьерская служба", "region": "Бишкек", "cities": ["Бишкек, ул. Раззакова, 22, офис 2"], "size_note": "Складские параметры не верифицированы; уверенность: средняя", "services": "складирование, комплектация, доставка по КР и СНГ", "tariffs": "", "min_batch": "", "marketplaces": "", "website": "https://ponyexpress.kg/", "telegram": "", "phone": "+996 312 976-336", "email": "ponyexpresskg@gmail.com", "source": "https://ponyexpress.kg/contract-logistics/3pl/; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "ponyexpress.kg"}, {"name": "Maximum Logistic Company (ОсОО)", "category": "временное хранение", "orig_cat": "транспортно-складской оператор", "region": "Бишкек", "cities": ["Бишкек, ул. Гражданская, 42/53 (несколько строений)"], "size_note": "Основана в 2008; авиа из РФ 2-3 дня, авто 5-14 дней, жд/контейнеры, до полной загрузки 20-тонника; детали складских мощностей не публикуются; уверенность: средняя-высокая", "services": "забор груза, консолидация на складе, хранение, упаковка, ПРР своим персоналом, таможенное оформление, сертификация, страхование, курьерская доставка", "tariffs": "по заявке (расчёт за 20 минут)", "min_batch": "от 1 кг", "marketplaces": "", "website": "https://maximum.kg/", "telegram": "Instagram @maximum_logistic; WhatsApp +996 555 688 402", "phone": "+996 555 68-84-02; +996 312 688-402; +996 702 688 402", "email": "transport@maximum.kg; office@maximum.kg", "source": "https://maximum.kg/russia/; https://2gis.kg/bishkek/firm/70000001019337474; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "Да", "id": "maximum.kg"}, {"name": "Sonora Logistics", "category": "временное хранение", "orig_cat": "экспедитор / таможенный представитель", "region": "Бишкек", "cities": ["Бишкек, ул. Раззакова, 19, БЦ «Россия», 15 этаж, оф. 1504 (офис)"], "size_note": "ISO-сертификация; склады +10…+20C; профиль — акцизные и проектные грузы; наличие склада именно в Бишкеке под вопросом; уверенность: низкая", "services": "хранение, обработка и сортировка груза, восстановление упаковки, ПРР, таможенное оформление", "tariffs": "", "min_batch": "", "marketplaces": "", "website": "http://sonora.kg/", "telegram": "", "phone": "+996 551 303-143", "email": "sonora@sonora.kg", "source": "http://sonora.kg/sklady/; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "sonora.kg"}, {"name": "Global Hub (Alkanov Group)", "category": "временное хранение", "orig_cat": "строящийся ТЛЦ класса А (ввод ~2027)", "region": "Бишкек", "cities": ["Северная окраина Бишкека, объездная трасса ЭМ-07 (менее 6 км от Дордоя, 21 км до КПП «Кара-Суу»)"], "size_note": "25 га; 132 000-137 000 м² зданий; 1-я очередь: сухие склады класса А 36 938 м², мультитемпературные 12 354 м², АБК 8327 м²; бондовые склады, таможенный терминал, СВХ, GDP-фарм; инвестиции ~$20-21 млн; активная стройка (июль 2026); СЕЙЧАС ГРУЗЫ НЕ ПРИНИМАЕТ; уверенность: высокая", "services": "план: аренда, ответственное хранение/3PL, поддержка e-commerce и маркетплейсов, таможенные сервисы", "tariffs": "", "min_batch": "", "marketplaces": "заявлена ориентация на e-commerce", "website": "https://globalhub.kg/", "telegram": "WhatsApp брокера IBC Global +7 706 407 0180", "phone": "+996 770 200-004; брокер +7 708 858 70 24", "email": "info@alkanovgroup.kg; leads@ibc-global.asia", "source": "https://globalhub.kg/; https://ibc-global.asia/product/227/; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "globalhub.kg"}, {"name": "БизнесТрансСервис (BTS)", "category": "временное хранение", "orig_cat": "СВХ / таможенный терминал", "region": "Бишкек", "cities": ["Бишкек, ул. Кожевенная, 74Б/2"], "size_note": "Свидетельство СВХ №0011/СВХ-150512 с 15.05.2012; парковка 350+ ТС одновременно; принимает ТНП (одежда подходит), лекарства, алкоголь, табак; уверенность: высокая", "services": "временное размещение грузов/контейнеров/ТС, хранение, взвешивание, ПРР, таможенное оформление, сертификация, фитосанитарный контроль", "tariffs": "не публикуются", "min_batch": "", "marketplaces": "", "website": "https://bts-ct.kg/", "telegram": "", "phone": "+996 557 377 829; +996 312 37-78-28", "email": "tt_bts@mail.ru", "source": "https://bts-ct.kg/tsw/; https://www.alta.ru/svh/; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "bts-ct.kg"}, {"name": "OZTA", "category": "временное хранение", "orig_cat": "СВХ / таможенная логистика", "region": "Бишкек", "cities": ["Бишкек, ул. Кулатова, 7а (Октябрьский район)"], "size_note": "5000 м²; зоны -20C / +2…+8C / до +25C (сухая зона подходит для одежды, одежда указана в категориях грузов); WMS-учёт; кран до 5 т; уверенность: высокая", "services": "временное хранение, консолидация партий, ПРР, таможенный досмотр на месте, страхование груза", "tariffs": "общее хранение от $0,5/м²/день; температурное от $0,8; негабарит от $0,7; опасные от $1,2", "min_batch": "", "marketplaces": "", "website": "https://ozta.com/", "telegram": "Telegram/WhatsApp/Viber +996 507 131 159", "phone": "+996 507 131 159", "email": "info@ozta.com", "source": "https://ozta.com/ru/customs/svh; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "ozta.com"}, {"name": "UBS Transit (ЗАО)", "category": "временное хранение", "orig_cat": "таможенный склад / СВХ + перевозки", "region": "Бишкек", "cities": ["Бишкек: офис — ул. Куренкеева, 306", "СВХ — ул. Садыгалиева, 4/1а"], "size_note": "С 2008; официальный таможенный перевозчик (2017), IATA (2019); парк 25+ грузовиков; клиенты: Megacom, Globus, 800+ компаний; отапливаемость крытого склада уточнять; уверенность: средняя-высокая", "services": "приёмка автотранспортных грузов, размещение, хранение, подготовка таможенных документов, мультимодальные перевозки, таможенное оформление", "tariffs": "не публикуются", "min_batch": "", "marketplaces": "", "website": "http://ubstransit.kg/", "telegram": "", "phone": "+996 312 880 666; +996 551 666 880", "email": "info@ubstransit.kg", "source": "http://ubstransit.kg/; https://2gis.kg/bishkek/firm/70000001020424336; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "ubstransit.kg"}, {"name": "Wildberries — СЦ Бишкек", "category": "средний ФФ", "orig_cat": "СЦ маркетплейса", "region": "Бишкек", "cities": ["Бишкек, ул. Абаканская, 121 (Ленинский район)", "первый логоцентр — ул. Анкара, 1/12 (открыт 2022, 1000 м²)"], "size_note": "Режим 24/7; с 2025-2026 агентская модель «Кыргызстан-Россия»: FBO-товар везти на склады ООО «РВБ» в РФ (окно 72 ч, акт приёмки до 10 дней); 4 пункта возвратов в КР; документы: ТТН + CMR + ЭСФ, из третьих стран — ГТД; маркировка ЧЗ через систему «Текшер»; уверенность: высокая", "services": "приёмка поставок FBS, сортировка, возвраты", "tariffs": "", "min_batch": "", "marketplaces": "Wildberries", "website": "https://seller.wildberries.ru/", "telegram": "", "phone": "", "email": "", "source": "https://2gis.kg/bishkek/firm/70000001061550856; https://pro.wildberries.ru/insight/kyrgyzstan_rossiia_novaia_model_postavok_na_wildberries; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "seller.wildberries.ru"}, {"name": "Ozon — СЦ Бишкек («БИШКЕК_ХБ_ЧУЙСКАЯ»)", "category": "средний ФФ", "orig_cat": "СЦ маркетплейса", "region": "Бишкек", "cities": ["Бишкек: СЦ — просп. Дэн Сяопина, 357 (приём поставок 10:00-16:00, оператор ОсОО «ADR Bishkek»)", "центральный сортировочный склад — ул. Ленина, 100Б/3 (Аламудунский р-н)", "АППЗ FBS — оператор ОсОО «Мир Кей Джи» (09:00-17:00)", "офис Ozon Seller — бульвар Эркиндик, 64Б"], "size_note": "Единственный маркетплейс с полноценным СЦ-приёмом поставок в Бишкеке; схемы для продавцов КР: FBO, FBS, realFBS; уверенность: высокая", "services": "приёмка поставок FBO/FBS, сортировка, кросс-докинг, возвраты", "tariffs": "", "min_batch": "", "marketplaces": "Ozon", "website": "https://docs.ozon.ru/global/fulfillment/fbo/warehouses/fbo-warehouses-addresses-kgs/", "telegram": "", "phone": "0222 935 552 (справочный)", "email": "", "source": "https://docs.ozon.ru/global/fulfillment/fbo/warehouses/fbo-warehouses-addresses-kgs/; https://oborot.ru/news/ozon-otkryl-sortirovochnyj-centr-v-bishkeke-i-imeet-bolshie-plany-razvitiya-v-kyrgyzstane-i176354.html; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "docs.ozon.ru"}, {"name": "Red Express Cargo", "category": "средний ФФ", "orig_cat": "карго со складами (Бишкек-РФ)", "region": "Бишкек", "cities": ["Бишкек: ул. 7 Апреля, 4/4а (9:00-24:00)", "рынок Дордой, ул. Келечек, 15 проход, 95/1 (9:00-18:00)", "ул. Кумушбека Сейдесанова, 5", "+ Ош"], "size_note": "Офисы в 6 городах РФ (Москва, Казань, Самара, Уфа, Челябинск, Екатеринбург); порог плотности 205 кг/м³; пункт прямо на Дордое; уверенность: высокая", "services": "забор груза, приёмка на пунктах, консолидация, доставка в РФ, трекинг, доставка на склады WB/Ozon со складов РФ, стандарт-короб 40х40х60", "tariffs": "от 50 руб/кг или от 9500 руб/м³ до 6 городов РФ; на маркетплейсы от 1650 руб/короб", "min_batch": "", "marketplaces": "Wildberries, Ozon", "website": "https://redexpress.kg/", "telegram": "TG @RedExpressMainBot; WhatsApp +996 221 222 000; Instagram/TikTok @redexpress.kg", "phone": "+996 504 222 000; +996 221 222 000", "email": "redexpresscargo@gmail.com", "source": "https://redexpress.kg/; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "redexpress.kg"}, {"name": "Bishkek Cargo (ТК «Бишкек Карго»)", "category": "средний ФФ", "orig_cat": "карго со складом (специализация — одежда)", "region": "Бишкек", "cities": ["Бишкек: офис — ул. Усенбаева, 149", "пункт приёма на рынке Дордой", "приёмный пункт в Москве — рынок Садовод"], "size_note": "С 2014, 10 000+ клиентов, ежедневные отправки в РФ и Казахстан; заявленная специализация — одежда/лёгкая промышленность; уверенность: высокая", "services": "приёмка, упаковка, таможенное оформление, страхование, доставка", "tariffs": "Россия 45 руб/кг (4-7 дней); Казахстан 140 тг/кг (1-3 дня)", "min_batch": "от 10 кг", "marketplaces": "", "website": "https://bishkekcargo.kg/", "telegram": "", "phone": "+996 772 420 342 (офис); +996 554 42 03 42 (Дордой); +7 909 982 11 18 (Москва, Садовод)", "email": "", "source": "https://bishkekcargo.kg/; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "bishkekcargo.kg"}, {"name": "LiderCargo (партнёр платформы KGmart)", "category": "средний ФФ", "orig_cat": "карго + ФФ", "region": "Бишкек", "cities": ["Бишкек (бесплатный забор по городу", "адрес склада не опубликован)"], "size_note": "Консолидация из Китая, Турции и от местных швейных производств; кэшбек 1 руб/кг; экосистема KGmart (швейные фабрики КР под WB/Ozon); уверенность: средняя-высокая", "services": "забор груза, консолидация, упаковка, страхование, растаможка, денежные переводы, бесплатная доставка до складов WB/Ozon, фулфилмент в Москве", "tariffs": "40-60 руб/ед до Москвы, Самары, Екатеринбурга, Челябинска (по типу: швейка/ткани/Китай/Турция/бренды)", "min_batch": "", "marketplaces": "Wildberries, Ozon", "website": "https://lidercargo.kgmart.ru/", "telegram": "WhatsApp +996 554 007 007; Telegram +996 702 000 070", "phone": "+996 554 007 007; +996 702 000 070", "email": "", "source": "https://lidercargo.kgmart.ru/; https://kgmart.ru/; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "Да", "id": "lidercargo.kgmart.ru"}, {"name": "Cargo KG Express", "category": "средний ФФ", "orig_cat": "карго со складами (Бишкек-Алматы-Москва)", "region": "Бишкек", "cities": ["Бишкек (адреса складов не публикуются)", "склады также в Алматы и Москве"], "size_note": "10 лет на рынке; сроки 5-10 дней; работают с селлерами Wildberries; уверенность: средняя", "services": "приёмка, доставка сборного груза, доставка на склады WB", "tariffs": "", "min_batch": "от 1 кг", "marketplaces": "Wildberries", "website": "https://cargokgexpress.ru/", "telegram": "WhatsApp +996 508 610 161; TG @cargo_KG_express; Instagram, Facebook", "phone": "+996 508 610 161", "email": "", "source": "https://cargokgexpress.ru/; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "cargokgexpress.ru"}, {"name": "ПЭК (филиал Бишкек)", "category": "временное хранение", "orig_cat": "транспортно-складской оператор (сборные грузы)", "region": "Бишкек", "cities": ["Бишкек, ул. Махатмы Ганди, 210/3"], "size_note": "Федеральная сеть ПЭК; у ПЭК есть отдельный сервис доставки на склады маркетплейсов (pecom.ru/marketplace); уверенность: высокая", "services": "приёмка сборных грузов, доставка Москва-Бишкек и обратно, доставка на склады МП через сервис ПЭК в РФ", "tariffs": "по калькулятору pecom.ru", "min_batch": "", "marketplaces": "Wildberries, Ozon (через сервис ПЭК)", "website": "https://pecom.ru/all-dir/moskva/moskva_bishkek/", "telegram": "", "phone": "+996 707 018 000", "email": "", "source": "https://2gis.kg/bishkek/firm/70000001079124521; https://pecom.ru/all-dir/moskva/moskva_bishkek/; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "pecom.ru"}, {"name": "ТРАНСКАРГО-М (филиал Бишкек)", "category": "средний ФФ", "orig_cat": "транспортно-экспедиционная компания", "region": "Бишкек", "cities": ["Бишкек, ул. Кустанайская, 117"], "size_note": "Филиал федеральной сети; состав складских услуг не раскрыт; уверенность: средняя", "services": "экспедирование, перевозки Казахстан/Кыргызстан-РФ", "tariffs": "по запросу (trcargo.ru/tariffs)", "min_batch": "", "marketplaces": "", "website": "https://trcargo.ru/about/branches/bishkek/", "telegram": "", "phone": "+996 755 77 99 77; +996 507 77 99 77", "email": "Info@transcargo.kg", "source": "https://trcargo.ru/about/branches/bishkek/; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "trcargo.ru"}, {"name": "ГК SAMCOM", "category": "временное хранение", "orig_cat": "транспортно-складской оператор", "region": "Бишкек", "cities": ["Бишкек (склад заявлен, адрес не опубликован)"], "size_note": "Собственный автопарк до 20 т, несколько отправок в неделю; Москва-Бишкек 11-12 дней; уверенность: средняя", "services": "складирование, консолидация, ПРР, страхование, сопровождение грузов", "tariffs": "минимальная ставка 18 200 руб (100 кг/1 м³, дверь-дверь)", "min_batch": "", "marketplaces": "", "website": "https://samcom.ru/napravleniya/perevozki-bishkek", "telegram": "", "phone": "8 (800) 200-36-99 (РФ)", "email": "contact@samcom.ru", "source": "https://samcom.ru/napravleniya/perevozki-bishkek; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "Да", "id": "samcom.ru"}, {"name": "КИТ (терминал Бишкек)", "category": "временное хранение", "orig_cat": "транспортно-складской оператор (сборные грузы)", "region": "Бишкек", "cities": ["Бишкек, ул. Ибраимова, 249А (по агрегатору)"], "size_note": "Данные с агрегатора maintransport.ru (сайт терминала отдал 403); уверенность: ниже средней", "services": "приём/выдача сборных грузов на терминале", "tariffs": "от ~1340 руб/10 кг до Москвы (до 14 дней)", "min_batch": "", "marketplaces": "", "website": "https://tk-kit.ru/", "telegram": "", "phone": "", "email": "", "source": "https://maintransport.ru/transportnye-kompanii/bishkek/kit/43339; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "tk-kit.ru"}, {"name": "Asman Cargo", "category": "средний ФФ", "orig_cat": "карго авиа/авто КР-РФ", "region": "Бишкек", "cities": ["Бишкек (адрес склада не подтверждён, только Instagram)"], "size_note": "24/7 по описанию профиля; сайт не найден; уверенность: низкая", "services": "доставка одежды в РФ, прямая доставка на склады WB и Ozon", "tariffs": "", "min_batch": "", "marketplaces": "Wildberries, Ozon", "website": "", "telegram": "Instagram @asman.cargo", "phone": "", "email": "", "source": "https://www.instagram.com/asman.cargo/; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "n-asman-cargo"}, {"name": "MRC-TRANS", "category": "средний ФФ", "orig_cat": "карго Китай/Турция-КР (приём в Бишкеке НЕ подтверждён)", "region": "Бишкек", "cities": ["Доставка в Бишкек из Гуанчжоу, Иу, Пекина, Урумчи", "склады в Бишкеке не подтверждены"], "size_note": "Выкуп с Taobao/Pinduoduo/1688, закупки с фабрик; не возят порошки/ЛВЖ/жидкости/табак/лекарства/продукты; работают с репликами — учитывать риски; уверенность: средняя", "services": "выкуп, упаковка на складах в Китае, консолидация, страховка, авто/авиа доставка до Бишкека", "tariffs": "авто от $1,4/кг (12+ дней); авиа от $3,5/кг (5 дней)", "min_batch": "", "marketplaces": "", "website": "https://mrc-trans.com/dostavka-kitai-kg-kargo", "telegram": "WhatsApp +90 535 420 61 07 (Турция); +90 537 677 39 07 (Китай)", "phone": "", "email": "", "source": "https://mrc-trans.com/dostavka-kitai-kg-kargo; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "mrc-trans.com"}, {"name": "KGMART.RU", "category": "источник/канал", "orig_cat": "источник/канал (платформа швейных фабрик КР)", "region": "Бишкек", "cities": ["Бишкек"], "size_note": "Платформа швейных фабрик КР + каталог фулфилментов (WIN-WIN, Текстиль Мастер, Lux, Check&Go, Точка Роста, LiderCargo); канал добора предложений; уверенность: средняя", "services": "каталог фабрик и ФФ, статьи о фулфилменте в КР", "tariffs": "", "min_batch": "", "marketplaces": "", "website": "https://kgmart.ru/", "telegram": "WhatsApp +996 554 007 007; Telegram +996 702 000 070; Instagram @kgmartru", "phone": "+996 554 007 007", "email": "", "source": "https://kgmart.ru/article/fulfilment-new; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "kgmart.ru"}, {"name": "IBC Global", "category": "источник/канал", "orig_cat": "источник/канал (брокер складской недвижимости ЦА)", "region": "Бишкек", "cities": ["Офис — Алматы", "объекты в Бишкеке (лот 217 — действующий 3PL класса А 22 000 м² = Smart Logistic", "лот 227 — строящийся Global Hub)"], "size_note": "Канал доступа к площадям класса А в Бишкеке (аренда/размещение через операторов); уверенность: высокая", "services": "подбор склада, аренда, размещение на ответхранение через операторов", "tariffs": "", "min_batch": "", "marketplaces": "", "website": "https://ibc-global.asia/product-category/kyrgyzstan/", "telegram": "WhatsApp +7 706 407 0180", "phone": "+7 708 858-70-24", "email": "leads@ibc-global.asia", "source": "https://ibc-global.asia/product/217/; https://ibc-global.asia/product/227/; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "ibc-global.asia"}, {"name": "ОПТОМ ДОРДОЙ (dordoi.me)", "category": "источник/канал", "orig_cat": "источник/канал (B2B-витрина оптовиков Дордоя)", "region": "Бишкек", "cities": ["Рынок Дордой, Бишкек"], "size_note": "Витрина оптовиков Дордоя, преимущественно женская и детская одежда; полезен для выхода на поставщиков и их логистику; уверенность: средняя", "services": "размещение товаров, отправка по КР и СНГ, контакты продавцов", "tariffs": "", "min_batch": "опт (по продавцам)", "marketplaces": "", "website": "https://dordoi.me/", "telegram": "WhatsApp/Telegram/Instagram по карточкам продавцов", "phone": "", "email": "", "source": "https://dordoi.me/; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "dordoi.me"}, {"name": "dordoi.fashion (байер Самира)", "category": "источник/канал", "orig_cat": "источник/канал (байер на Дордое, не склад)", "region": "Бишкек", "cities": ["Рынок Дордой, Бишкек"], "size_note": "TG-канал 19,5 тыс. подписчиков; живые обзоры с рынка, поиск по фото, быстрый выкуп; уверенность: средняя", "services": "закуп для Wildberries, Ozon и шоурумов, подбор размеров, выкуп", "tariffs": "", "min_batch": "", "marketplaces": "Wildberries, Ozon (закуп)", "website": "", "telegram": "t.me/dordoi_fashion; чат t.me/chatdordoifashion; WhatsApp/TG +996 500 996 500", "phone": "+996 500 996 500", "email": "", "source": "https://t.me/s/dordoi_fashion; fulfilment_baza_bishkek_2026-08.csv", "storage_flag": "", "id": "n-dordoi-fashion-байер-самира"}];
+const CATS = [
+  {key:"все", label:"Все"},
+  {key:"крупный ФФ", label:"Крупные ФФ", cls:"l"},
+  {key:"средний ФФ", label:"Средние ФФ", cls:"m"},
+  {key:"временное хранение", label:"Временное хранение", cls:"s"},
+  {key:"источник/канал", label:"Каналы и источники", cls:"c"},
+];
+const catCls = c => c==="крупный ФФ"?"l":c==="средний ФФ"?"m":c==="временное хранение"?"s":"c";
+const esc = s => (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+function linkify(raw){
+  if(!raw) return "";
+  return raw.split(/;\s*/).map(tok=>{
+    tok = tok.trim(); if(!tok) return "";
+    const m = tok.match(/https?:\/\/[^\s)]+/);
+    if(m) return `<a href="${esc(m[0])}" target="_blank" rel="noopener">${esc(tok.replace(m[0],"").trim()||m[0].replace(/^https?:\/\//,""))}</a>`;
+    if(/^@[A-Za-z0-9_]+$/.test(tok)) return `<a href="https://t.me/${esc(tok.slice(1))}" target="_blank" rel="noopener">${esc(tok)}</a>`;
+    return esc(tok);
+  }).filter(Boolean).join("<br>");
+}
+
+/* ---------- Анкеты обзвона ---------- */
+const STORE_KEY = "ff_ankety_bishkek_v1";
+let polls = {};
+try{ polls = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); }catch(e){ polls = {}; }
+function persist(){ localStorage.setItem(STORE_KEY, JSON.stringify(polls)); updatePollCount(); }
+
+const CHECKS = [
+  ["edo", "Работают по ЭДО"],
+  ["transport", "Есть свой транспорт"],
+  ["insurance", "Страхуют товар"],
+  ["cctv", "Есть видеонаблюдение"],
+  ["wms_switch", "Готовы перейти на нашу WMS"],
+];
+const TEXTS = [
+  ["staff", "Сколько сотрудников", ""],
+  ["area", "Площадь склада, м²", ""],
+  ["wms", "Какая WMS сейчас", "например: МойСклад, 1С, своя"],
+  ["volume", "Объём обработки (ед./сутки)", ""],
+  ["fbs_regions", "Регионы покрытия ФБС", "города/направления"],
+  ["tk", "ТК с договорами", "СДЭК, ПЭК, Деловые Линии…"],
+  ["storage_price", "Стоимость хранения и расчёт ставки", "₽/паллет/сутки, за м³, за ед…"],
+];
+const FBS_OPTS = ["", "ежедневно", "несколько раз в неделю", "раз в неделю", "реже", "не возят"];
+const STATUS_OPTS = ["не звонили", "не дозвонились", "в работе", "заполнено", "отказ"];
+
+function rating(p){
+  if(!p) return null;
+  let pts = 0;
+  if(p.edo) pts += 1;
+  if(p.transport) pts += 1;
+  if(p.insurance) pts += 2;
+  if(p.cctv) pts += 1;
+  if(p.wms_switch) pts += 1;
+  if((p.wms||"").trim()) pts += 0.5;
+  pts += ({"ежедневно":2, "несколько раз в неделю":1.5, "раз в неделю":1, "реже":0.5}[p.fbs_freq] || 0);
+  if((p.tk||"").trim()) pts += 0.5;
+  if((p.storage_price||"").trim()) pts += 0.5;
+  const any = pts > 0 || (p.comment||"").trim() || (p.staff||"").trim() || (p.area||"").trim();
+  if(!any && (!p.status || p.status === "не звонили")) return null;
+  return Math.round(pts / 9.5 * 10);
+}
+function scoreCls(s){ return s >= 7 ? "s-good" : s >= 4 ? "s-mid" : "s-bad"; }
+function statusCls(st){
+  return st === "заполнено" ? "st-filled" : st === "в работе" ? "st-progress"
+    : st === "отказ" ? "st-refused" : st === "не дозвонились" ? "st-nocall" : "st-none";
+}
+function pollCellHtml(id){
+  const p = polls[id];
+  const st = p && p.status ? p.status : "не звонили";
+  const r = p ? rating(p) : null;
+  let h = `<span class="stpill ${statusCls(st)}">${esc(st)}</span>`;
+  if(r !== null) h += `<br><span class="score ${scoreCls(r)}">★ ${r}/10</span>`;
+  return h;
+}
+
+function formHtml(id){
+  const cks = CHECKS.map(([k,l]) =>
+    `<label class="ck"><input type="checkbox" data-f="${k}"> ${l}</label>`).join("");
+  const txts = TEXTS.map(([k,l,ph]) =>
+    `<div class="f"><label>${l}</label><input type="text" data-f="${k}" placeholder="${esc(ph)}"></div>`).join("");
+  const fbs = `<div class="f"><label>Как часто возят ФБС</label><select data-f="fbs_freq">` +
+    FBS_OPTS.map(o=>`<option value="${o}">${o||"— не выяснено —"}</option>`).join("") + `</select></div>`;
+  const st = `<div class="f"><label>Статус звонка</label><select data-f="status">` +
+    STATUS_OPTS.map(o=>`<option value="${o}">${o}</option>`).join("") + `</select></div>`;
+  return `<div class="form" data-form="${esc(id)}">
+    <h3>Анкета обзвона</h3>
+    <div class="checks">${cks}</div>
+    <div class="fields">${txts}${fbs}${st}
+      <div class="f wide"><label>Комментарий</label><textarea data-f="comment" rows="3"></textarea></div>
+    </div>
+    <div class="foot">
+      <button class="btn primary" data-save="${esc(id)}">Сохранить анкету</button>
+      <span class="saved" data-saved="${esc(id)}"></span>
+    </div>
+  </div>`;
+}
+
+/* ---------- Таблица ---------- */
+const tbody = document.getElementById("rows");
+let html = "";
+DATA.forEach((r,i)=>{
+  const site = r.website ? `<a class="site" href="${esc(r.website)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(r.website.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""))}</a>` : "";
+  const store = r.storage_flag ? `<span class="store">ответхранение</span>` : "";
+  const subcat = (r.orig_cat && r.orig_cat !== r.category) ? `<div class="subcat">${esc(r.orig_cat)}</div>` : "";
+  const tg = r.telegram ? `<div class="row">${linkify(r.telegram)}</div>` : "";
+  const ph = r.phone ? `<div class="row">${esc(r.phone)}</div>` : "";
+  const em = r.email ? `<div class="row"><a href="mailto:${esc(r.email.split(";")[0].trim())}" onclick="event.stopPropagation()">${esc(r.email)}</a></div>` : "";
+  html += `<tr class="main" data-i="${i}" aria-expanded="false" tabindex="0">
+    <td class="nm"><span class="caret">▸</span>${esc(r.name)}${site}</td>
+    <td><span class="cat ${catCls(r.category)}">${esc(r.category)}</span>${subcat}${store?"<br>"+store:""}</td>
+    <td class="poll" data-poll="${esc(r.id)}">${pollCellHtml(r.id)}</td>
+    <td class="cities"><div class="clamp">${esc((r.cities||[]).join(", "))}</div></td>
+    <td class="scale"><div class="clamp">${esc(r.size_note)}</div></td>
+    <td class="mp"><div class="clamp">${esc(r.marketplaces)}</div></td>
+    <td class="contact">${tg}${ph}${em}</td>
+  </tr>
+  <tr class="detail"><td colspan="7"><div class="dwrap"><div class="dgrid">
+    <div class="dinfo">
+      <div class="grp"><b>Услуги</b>${esc(r.services)||"—"}</div>
+      ${r.tariffs?`<div class="grp"><b>Тарифы</b>${esc(r.tariffs)}</div>`:""}
+      ${r.min_batch?`<div class="grp"><b>Минимальный объём / порог входа</b>${esc(r.min_batch)}</div>`:""}
+      ${r.size_note?`<div class="grp"><b>Масштаб и детали</b>${esc(r.size_note)}</div>`:""}
+      <div class="grp"><b>Источники</b>${linkify(r.source)||"—"}</div>
+    </div>
+    ${formHtml(r.id)}
+  </div></div></td></tr>`;
+});
+tbody.innerHTML = html;
+
+const stats = document.getElementById("stats");
+const dotColors = {l:"var(--chip-l-tx)",m:"var(--chip-m-tx)",s:"var(--chip-s-tx)",c:"var(--chip-c-tx)"};
+const nBish = DATA.filter(r=>r.region==="Бишкек").length;
+stats.innerHTML = CATS.slice(1).map(c=>{
+  const n = DATA.filter(r=>r.category===c.key).length;
+  return `<div class="stat"><div class="num">${n}</div><div class="lbl"><span class="dot" style="background:${dotColors[c.cls]}"></span>${c.label}</div></div>`;
+}).join("") + (nBish && nBish<DATA.length?`<div class="stat"><div class="num">${nBish}</div><div class="lbl"><span class="dot" style="background:var(--accent)"></span>Бишкек (в т.ч.)</div></div>`:"");
+
+const chipsBox = document.getElementById("catChips");
+chipsBox.innerHTML = CATS.map((c,j)=>`<button class="chip" data-cat="${esc(c.key)}" aria-pressed="${j===0}">${c.label}</button>`).join("");
+const regBox = document.getElementById("regChips");
+const REGS = ["все","Россия","Бишкек"];
+regBox.innerHTML = REGS.map((g,j)=>`<button class="chip" data-reg="${g}" aria-pressed="${j===0}">${g==="все"?"Все регионы":g}</button>`).join("");
+if(new Set(DATA.map(r=>r.region||"")).size < 2) regBox.hidden = true;
+let activeCat = "все", storeOnly = false, query = "", statusF = "", sortByRating = false, regionF = "все";
+regBox.addEventListener("click",e=>{
+  const b = e.target.closest(".chip"); if(!b) return;
+  regionF = b.dataset.reg;
+  regBox.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  apply();
+});
+const mains = [...tbody.querySelectorAll("tr.main")];
+const details = [...tbody.querySelectorAll("tr.detail")];
+
+function pollStatus(id){ const p = polls[id]; return p && p.status ? p.status : "не звонили"; }
+function apply(){
+  let visible = 0;
+  mains.forEach((tr,k)=>{
+    const r = DATA[k];
+    const hay = (r.name+" "+(r.cities||[]).join(" ")+" "+r.services+" "+(r.tariffs||"")+" "+(r.orig_cat||"")+" "+r.marketplaces+" "+r.size_note+" "+r.website+" "+r.telegram).toLowerCase();
+    const ok = (activeCat==="все"||r.category===activeCat)
+      && (regionF==="все"||r.region===regionF)
+      && (!storeOnly||r.storage_flag)
+      && (!statusF||pollStatus(r.id)===statusF)
+      && (!query||query.split(/\s+/).every(w=>hay.includes(w)));
+    tr.style.display = ok?"":"none";
+    if(!ok){details[k].classList.remove("open");tr.setAttribute("aria-expanded","false");}
+    if(ok) visible++;
+  });
+  document.getElementById("count").textContent = `Показано ${visible} из ${DATA.length}`;
+  document.getElementById("empty").hidden = visible>0;
+}
+function resort(){
+  const idx = DATA.map((r,k)=>k);
+  if(sortByRating){
+    idx.sort((a,b)=>{
+      const ra = rating(polls[DATA[a].id]); const rb = rating(polls[DATA[b].id]);
+      return (rb===null?-1:rb) - (ra===null?-1:ra);
+    });
+  }
+  const frag = document.createDocumentFragment();
+  idx.forEach(k=>{ frag.appendChild(mains[k]); frag.appendChild(details[k]); });
+  tbody.appendChild(frag);
+}
+chipsBox.addEventListener("click",e=>{
+  const b = e.target.closest(".chip"); if(!b) return;
+  activeCat = b.dataset.cat;
+  chipsBox.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  apply();
+});
+document.getElementById("storeChip").addEventListener("click",e=>{
+  storeOnly = !storeOnly;
+  e.currentTarget.setAttribute("aria-pressed",String(storeOnly));
+  apply();
+});
+document.getElementById("statusFilter").addEventListener("change",e=>{statusF=e.target.value;apply();});
+document.getElementById("sortChip").addEventListener("click",e=>{
+  sortByRating = !sortByRating;
+  e.currentTarget.setAttribute("aria-pressed",String(sortByRating));
+  resort();
+});
+document.getElementById("q").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();apply();});
+function toggle(tr){
+  const d = details[+tr.dataset.i];
+  const open = d.classList.toggle("open");
+  tr.setAttribute("aria-expanded",String(open));
+}
+tbody.addEventListener("click",e=>{
+  if(e.target.closest("a")||e.target.closest(".form")) return;
+  const tr = e.target.closest("tr.main"); if(tr) toggle(tr);
+});
+tbody.addEventListener("keydown",e=>{
+  if(e.key!=="Enter"&&e.key!==" ") return;
+  if(e.target.closest(".form")) return;
+  const tr = e.target.closest("tr.main"); if(tr){e.preventDefault();toggle(tr);}
+});
+
+/* ---------- Сохранение анкет ---------- */
+function toastMsg(t){
+  const el = document.getElementById("toast");
+  el.textContent = t; el.classList.add("show");
+  clearTimeout(el._t); el._t = setTimeout(()=>el.classList.remove("show"), 2200);
+}
+function fillForm(id){
+  const box = tbody.querySelector(`[data-form="${CSS.escape(id)}"]`);
+  const p = polls[id]; if(!box||!p) return;
+  box.querySelectorAll("[data-f]").forEach(el=>{
+    const k = el.dataset.f;
+    if(el.type==="checkbox") el.checked = !!p[k];
+    else el.value = p[k]||"";
+  });
+  const sv = box.querySelector("[data-saved]");
+  if(sv && p.updatedAt) sv.textContent = "Сохранено: " + new Date(p.updatedAt).toLocaleString("ru-RU");
+}
+function refreshCell(id){
+  const cell = tbody.querySelector(`[data-poll="${CSS.escape(id)}"]`);
+  if(cell) cell.innerHTML = pollCellHtml(id);
+}
+function updatePollCount(){
+  const n = Object.keys(polls).length;
+  document.getElementById("pollCount").textContent = n ? `Анкет заполнено: ${n}.` : "";
+}
+tbody.addEventListener("click",e=>{
+  const btn = e.target.closest("[data-save]"); if(!btn) return;
+  const id = btn.dataset.save;
+  const box = tbody.querySelector(`[data-form="${CSS.escape(id)}"]`);
+  const p = {};
+  box.querySelectorAll("[data-f]").forEach(el=>{
+    p[el.dataset.f] = el.type==="checkbox" ? el.checked : el.value.trim();
+  });
+  p.updatedAt = Date.now();
+  polls[id] = p;
+  persist();
+  refreshCell(id);
+  const sv = box.querySelector("[data-saved]");
+  if(sv) sv.textContent = "Сохранено: " + new Date(p.updatedAt).toLocaleString("ru-RU");
+  const r = rating(p);
+  toastMsg(r===null ? "Анкета сохранена" : `Анкета сохранена — рейтинг ★ ${r}/10`);
+  if(sortByRating) resort();
+});
+
+/* ---------- Экспорт / импорт ---------- */
+async function offerFile(filename, content){
+  if(window.claude && window.claude.downloads){
+    try{ await window.claude.downloads.save({filename, data: content}); toastMsg("Файл сохранён"); return; }
+    catch(err){
+      if(err && err.code === "extension_not_enabled"){
+        try{ await window.claude.downloads.save({filename: filename.replace(/\.csv$/, ".txt"), data: content}); toastMsg("Сохранено как .txt (переименуйте в .csv)"); return; }
+        catch(e2){ if(e2 && e2.code==="declined") return; }
+      }
+      if(err && err.code === "declined") return;
+      if(err && err.code === "rate_limited"){ toastMsg("Подождите: предыдущее скачивание ещё открыто"); return; }
+    }
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([content], {type:"application/octet-stream"}));
+  a.download = filename; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 5000);
+}
+const CSV_COLS = [
+  ["name","Компания"],["category","Категория"],["phone","Телефон"],["status","Статус"],["rating","Рейтинг"],
+  ["edo","ЭДО"],["staff","Сотрудников"],["area","Площадь"],["transport","Свой транспорт"],
+  ["wms","WMS"],["wms_switch","Готовы на нашу WMS"],["insurance","Страхование"],["cctv","Видеонаблюдение"],
+  ["fbs_freq","Частота ФБС"],["fbs_regions","Регионы ФБС"],["tk","ТК с договорами"],
+  ["volume","Объём обработки"],["storage_price","Хранение/ставка"],["comment","Комментарий"],["updated","Обновлено"]
+];
+document.getElementById("expCsv").addEventListener("click",()=>{
+  const ids = Object.keys(polls);
+  if(!ids.length){ toastMsg("Пока нет ни одной анкеты"); return; }
+  const q = v => '"' + String(v==null?"":v).replace(/"/g,'""') + '"';
+  const lines = [CSV_COLS.map(c=>q(c[1])).join(";")];
+  DATA.forEach(r=>{
+    const p = polls[r.id]; if(!p) return;
+    const row = {
+      name:r.name, category:r.category, phone:r.phone, status:p.status||"", rating:(()=>{const x=rating(p);return x===null?"":x+"/10";})(),
+      edo:p.edo?"да":"", staff:p.staff||"", area:p.area||"", transport:p.transport?"да":"",
+      wms:p.wms||"", wms_switch:p.wms_switch?"да":"", insurance:p.insurance?"да":"", cctv:p.cctv?"да":"",
+      fbs_freq:p.fbs_freq||"", fbs_regions:p.fbs_regions||"", tk:p.tk||"",
+      volume:p.volume||"", storage_price:p.storage_price||"", comment:p.comment||"",
+      updated:p.updatedAt?new Date(p.updatedAt).toLocaleString("ru-RU"):""
+    };
+    lines.push(CSV_COLS.map(c=>q(row[c[0]])).join(";"));
+  });
+  offerFile("ankety_obzvona-bishkek.csv", "\ufeff" + lines.join("\r\n"));
+});
+document.getElementById("expJson").addEventListener("click",()=>{
+  offerFile("ankety_backup-bishkek.json", JSON.stringify({version:1, exportedAt:new Date().toISOString(), polls}, null, 1));
+});
+document.getElementById("impBtn").addEventListener("click",()=>document.getElementById("impFile").click());
+document.getElementById("impFile").addEventListener("change",e=>{
+  const f = e.target.files[0]; if(!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try{
+      const obj = JSON.parse(rd.result);
+      const inc = obj.polls || obj;
+      let added = 0, updated = 0;
+      Object.entries(inc).forEach(([id,p])=>{
+        if(!p || typeof p !== "object") return;
+        if(!polls[id]){ polls[id]=p; added++; }
+        else if((p.updatedAt||0) > (polls[id].updatedAt||0)){ polls[id]=p; updated++; }
+      });
+      persist();
+      Object.keys(inc).forEach(id=>{ refreshCell(id); fillForm(id); });
+      apply(); if(sortByRating) resort();
+      toastMsg(`Импорт: новых ${added}, обновлено ${updated}`);
+    }catch(err){ toastMsg("Не удалось прочитать файл: нужен JSON из «Сохранить базу данных»"); }
+  };
+  rd.readAsText(f);
+  e.target.value = "";
+});
+
+/* ---------- Вкладки: база / памятка ---------- */
+function routeTab(){
+  const note = location.hash === "#pamyatka";
+  document.getElementById("viewNote").hidden = !note;
+  document.getElementById("viewBase").hidden = note;
+  document.getElementById("tabNote").classList.toggle("active", note);
+  document.getElementById("tabBase").classList.toggle("active", !note);
+}
+window.addEventListener("hashchange", routeTab);
+routeTab();
+
+Object.keys(polls).forEach(id=>{ fillForm(id); });
+updatePollCount();
+apply();
+</script>
